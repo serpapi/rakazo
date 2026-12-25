@@ -93,6 +93,13 @@ msgstr " (ยังไม่อ่าน)"
 msgid "(No subject)"
 msgstr "(ไม่มีหัวเรื่อง)"
 
+#. placeholder {0}: Math.round(credits)
+#. placeholder {1}: new Intl.NumberFormat(locale).format(Math.round(credits))
+#. placeholder {2}: new Intl.NumberFormat(locale).format(Math.round(credits))
+#: packages/i18n/src/billing.ts
+msgid "{0, plural, one {{1} credit} other {{2} credits}}"
+msgstr ""
+
 #. placeholder {0}: item.claims
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 msgid "{0, plural, one {# claimed} other {# claimed}}"
@@ -217,6 +224,11 @@ msgstr "{0} (เกิน {1})"
 msgid "{0} / {1} claimed"
 msgstr "รับแล้ว {0} / {1}"
 
+#. placeholder {0}: candidate.name
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "{0} computer details"
+msgstr "รายละเอียดคอมพิวเตอร์ {0}"
+
 #. placeholder {0}: site.cookieCount
 #. placeholder {1}: site.storageCount
 #: apps/web/src/pages/settings/SpaceBrowserSyncSetting.tsx
@@ -229,10 +241,10 @@ msgstr "{0} คุกกี้ {1} รายการ"
 msgid "{0} draft"
 msgstr "ฉบับร่างจาก {0}"
 
-#. placeholder {0}: usd(usage.extraUsd)
+#. placeholder {0}: formatCredits(extraCredits, i18n.locale)
 #: apps/web/src/components/billing/PlanUsage.tsx
-msgid "{0} extra usage left"
-msgstr "เหลือการใช้งานเพิ่มเติม {0}"
+msgid "{0} extra"
+msgstr "เพิ่มอีก {0}"
 
 #. placeholder {0}: parts.amount
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
@@ -272,7 +284,7 @@ msgstr "{0} กำลังทำงาน"
 msgid "{0} KB"
 msgstr "{0} KB"
 
-#. placeholder {0}: usd(creditsUsd)
+#. placeholder {0}: formatCredits(usdToCredits(creditsUsd), i18n.locale)
 #: apps/web/src/components/billing/PlanUsage.tsx
 msgid "{0} left"
 msgstr "เหลือ {0}"
@@ -281,12 +293,6 @@ msgstr "เหลือ {0}"
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "{0} MB"
 msgstr "{0} MB"
-
-#. placeholder {0}: usd(media.leftCents / 100)
-#. placeholder {1}: usd(media.limitCents / 100)
-#: apps/web/src/components/billing/PlanUsage.tsx
-msgid "{0} of {1} left"
-msgstr "เหลือ {0} จาก {1}"
 
 #. placeholder {0}: entry.label
 #. placeholder {0}: titles[role]
@@ -337,6 +343,12 @@ msgstr "{0} บันทึกเป็น {1}"
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "{0}: {1}"
 msgstr "{0}: {1}"
+
+#. placeholder {0}: dayLabel(point.date)
+#. placeholder {1}: figure(point, "totalTokens")
+#: apps/web/src/pages/settings/UsageSettingsPanel.tsx
+msgid "{0}: {1} tokens"
+msgstr "{0}: {1} token"
 
 #. placeholder {0}: dayLabel(point.date)
 #. placeholder {1}: figure(point, "totalTokens")
@@ -660,6 +672,10 @@ msgstr "{label}, ว่าง"
 msgid "{left} of {limit} left"
 msgstr "เหลือ {left} จาก {limit}"
 
+#: apps/web/src/components/billing/PlanUsage.tsx
+msgid "{mediaLeftPercent}% left"
+msgstr "เหลือ {mediaLeftPercent}%"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "{moreSteps, plural, one {and # more} other {and # more}}"
 msgstr "{moreSteps, plural, other {และอีก #}}"
@@ -667,6 +683,10 @@ msgstr "{moreSteps, plural, other {และอีก #}}"
 #: apps/mobile/components/settings/space-bots-model.tsx
 msgid "{moved, plural, one {# bot now uses the space default.} other {# bots now use the space default.}}"
 msgstr "{moved, plural, other {บอท # ตัวใช้ค่าเริ่มต้นของสเปซแล้ว}}"
+
+#: packages/i18n/src/billing.ts
+msgid "{multiple}× AI usage"
+msgstr "การใช้งาน AI {multiple} เท่า"
 
 #: packages/i18n/src/billing.ts
 msgid "{multiple}× usage"
@@ -1217,6 +1237,10 @@ msgstr "1 สเปซ"
 msgid "1 unread"
 msgstr "ยังไม่อ่าน 1 รายการ"
 
+#: apps/web/src/components/billing/PlanControls.tsx
+msgid "2 months free"
+msgstr "ฟรี 2 เดือน"
+
 #: apps/mobile/components/models/model-sign-in-action.tsx
 msgid "2. Get a sign-in code"
 msgstr "2. รับรหัสเข้าสู่ระบบ"
@@ -1632,8 +1656,11 @@ msgstr "เพิ่มแบบกำหนดเอง"
 msgid "Add domain"
 msgstr "เพิ่มโดเมน"
 
-#: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
+msgid "Add extra credits"
+msgstr "เพิ่มเครดิตพิเศษ"
+
+#: apps/mobile/app/(settings)/billing.tsx
 msgid "Add extra usage"
 msgstr "เพิ่มการใช้งานเพิ่มเติม"
 
@@ -1874,6 +1901,10 @@ msgstr "การแบ่งปันข้อมูลกับ AI"
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "AI included"
 msgstr "รวม AI"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "AI included. Bring your ChatGPT, Claude, or API key anytime for unlimited usage."
+msgstr "รวม AI แล้ว คุณใช้ ChatGPT, Claude หรือ API key ของคุณเองได้ทุกเมื่อเพื่อใช้งานไม่จำกัด"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "AI models"
@@ -2235,7 +2266,6 @@ msgid "Always open {site}"
 msgstr "เปิด {site} เสมอ"
 
 #: apps/mobile/app/(settings)/spending-limit.tsx
-#: apps/web/src/components/billing/PlanControls.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "Amount"
 msgstr "จำนวนเงิน"
@@ -2950,6 +2980,11 @@ msgstr "Bearer token"
 msgid "Bearer token (optional)"
 msgstr "Bearer token (ไม่บังคับ)"
 
+#. placeholder {0}: formatBillingAmount(annualCents, "usd", i18n.locale)
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Billed {0} yearly"
+msgstr "เรียกเก็บ {0} ต่อปี"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -3218,6 +3253,14 @@ msgstr "ป้ายกำกับ Brain"
 #: packages/i18n/src/routine-event-messages.ts
 msgid "branch"
 msgstr "branch"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Bring your ChatGPT, Claude, or API key"
+msgstr "ใช้ ChatGPT, Claude หรือ API key ของคุณเอง"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Bring your ChatGPT, Claude, or API key (unlimited)"
+msgstr "ใช้ ChatGPT, Claude หรือ API key ของคุณเอง (ไม่จำกัด)"
 
 #: apps/mobile/app/paywall.tsx
 msgid "Bring your own AI"
@@ -3929,6 +3972,11 @@ msgstr "เลือก"
 msgid "Choose .zip or export file"
 msgstr "เลือกไฟล์ .zip หรือไฟล์ส่งออก"
 
+#. placeholder {0}: candidate.name
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Choose {0}"
+msgstr "เลือก {0}"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/bots/ask-bot-button.tsx
 msgid "Choose a bot"
@@ -3964,6 +4012,7 @@ msgid "Choose a new password"
 msgstr "ตั้งรหัสผ่านใหม่"
 
 #: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Choose a plan"
 msgstr "เลือกแพ็กเกจ"
 
@@ -4044,7 +4093,6 @@ msgstr "เลือกไฟล์"
 msgid "Choose folder"
 msgstr "เลือกโฟลเดอร์"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/billing/SubscriptionGate.tsx
 msgid "Choose how to use Rakazo"
 msgstr "เลือกวิธีใช้งาน Rakazo"
@@ -4739,10 +4787,6 @@ msgstr "เชื่อมต่ออีกครั้ง"
 msgid "Connect it to {app}"
 msgstr "เชื่อมต่อกับ {app}"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Connect my own"
-msgstr "เชื่อมต่อของฉันเอง"
-
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Connect OAuth"
 msgstr "เชื่อมต่อ OAuth"
@@ -4909,6 +4953,7 @@ msgstr "ขีดจำกัดคอนเท็กซ์"
 #: apps/mobile/components/vault/confirm-identity.tsx
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
+#: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
@@ -7296,6 +7341,7 @@ msgstr "ลิงก์เครดิต"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/PlanControls.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
 msgid "Credits"
 msgstr "เครดิต"
@@ -10351,6 +10397,10 @@ msgstr "ใหญ่"
 msgid "Large (uses {rate}× hours)"
 msgstr "ใหญ่ (ใช้ชั่วโมง {rate}×)"
 
+#: packages/i18n/src/computer-usage.ts
+msgid "Large computer"
+msgstr "คอมพิวเตอร์ขนาดใหญ่"
+
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Large paste"
 msgstr "การวางข้อความยาว"
@@ -11986,10 +12036,6 @@ msgstr "ยังไม่ได้ตั้งค่าบริการ AI"
 msgid "No answer"
 msgstr "ไม่มีผู้รับสาย"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "No API key needed. AI usage included."
-msgstr "ไม่ต้องใช้ API key รวมการใช้งาน AI แล้ว"
-
 #: apps/web/src/pages/routines/routine-editor/app-trigger-card.tsx
 msgid "No app accounts connected yet."
 msgstr "ยังไม่ได้เชื่อมต่อบัญชีแอป"
@@ -12704,8 +12750,8 @@ msgid "One-time purchase. Credits do not expire."
 msgstr "ซื้อครั้งเดียว เครดิตไม่หมดอายุ"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
-msgid "One-time purchase. Used after your monthly usage and does not expire."
-msgstr "ซื้อครั้งเดียว ใช้หลังจากการใช้งานรายเดือนหมด และไม่มีวันหมดอายุ"
+msgid "One-time purchase. Used after your monthly allowance and never expires."
+msgstr "ซื้อครั้งเดียว ใช้หลังจากโควตารายเดือนหมด และไม่มีวันหมดอายุ"
 
 #: apps/web/src/pages/routines/routine-editor/access-note.tsx
 msgid "Only {name} can change this routine."
@@ -13652,6 +13698,7 @@ msgid "Plain HTTP does not pair this computer. Use HTTPS, or a loopback server."
 msgstr "HTTP ปกติจับคู่คอมพิวเตอร์นี้ไม่ได้ ใช้ HTTPS หรือเซิร์ฟเวอร์ลูปแบ็ก"
 
 #: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/ModelCredits.tsx
 #: apps/web/src/components/billing/PlanControls.tsx
 msgid "Plan"
 msgstr "แผน"
@@ -14050,6 +14097,10 @@ msgstr "หมวกกันฝน"
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Rakazo"
 msgstr "Rakazo"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Rakazo Cloud"
+msgstr "Rakazo Cloud"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -17082,6 +17133,10 @@ msgstr "SSO ไม่พร้อมใช้งานชั่วคราว �
 msgid "Standard"
 msgstr "มาตรฐาน"
 
+#: packages/i18n/src/computer-usage.ts
+msgid "Standard computer"
+msgstr "คอมพิวเตอร์มาตรฐาน"
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ComputerUsage.tsx
 msgid "Standard hours by computer"
@@ -17342,14 +17397,6 @@ msgstr "สมัครใช้งาน {price} / เดือน"
 #: apps/mobile/app/paywall.tsx
 msgid "Subscribe on the web"
 msgstr "สมัครใช้งานบนเว็บ"
-
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Subscribe to AI included"
-msgstr "สมัครใช้งานแบบรวม AI"
-
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Subscribe with your own AI"
-msgstr "สมัครใช้งานด้วย AI ของตนเอง"
 
 #: apps/mobile/lib/auth/use-subscription-sign-in.ts
 msgid "Subscription connected."
@@ -19063,6 +19110,10 @@ msgstr "อัปเกรด"
 msgid "Upgrade now"
 msgstr "อัปเกรดตอนนี้"
 
+#: apps/web/src/components/billing/ModelCredits.tsx
+msgid "Upgrade your plan, add extra credits, or connect your own AI for unlimited usage."
+msgstr "อัปเกรดแพ็กเกจ เพิ่มเครดิตพิเศษ หรือเชื่อมต่อ AI ของคุณเองเพื่อใช้งานไม่จำกัด"
+
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Upload"
 msgstr "อัปโหลด"
@@ -19902,10 +19953,6 @@ msgstr "ใช้งานได้เมื่อโทรศัพท์เค
 msgid "Works with"
 msgstr "ทำงานร่วมกับ"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Works with your ChatGPT or Claude plan."
-msgstr "ใช้กับแผน ChatGPT หรือ Claude ของคุณได้"
-
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Workspace"
 msgstr "พื้นที่ทำงาน"
@@ -19932,6 +19979,10 @@ msgstr "เขียนเอง"
 #: apps/mobile/app/routine.tsx
 msgid "Write what this routine should do."
 msgstr "เขียนว่ารูทีนนี้ควรทำอะไร"
+
+#: packages/i18n/src/computer-usage.ts
+msgid "XL computer"
+msgstr "คอมพิวเตอร์ขนาด XL"
 
 #: packages/i18n/src/billing.ts
 msgid "year"
@@ -20180,10 +20231,6 @@ msgstr "OpenRouter ของคุณ"
 #: apps/web/src/components/spaces/SharedSpaceRules.tsx
 msgid "Your other spaces stay private"
 msgstr "สเปซอื่น ๆ ยังคงเป็นส่วนตัว"
-
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Your own AI"
-msgstr "AI ของคุณเอง"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your plan becomes {annualPrice} / year when your trial ends."

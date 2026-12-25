@@ -99,6 +99,13 @@ msgstr " (okunmadı)"
 msgid "(No subject)"
 msgstr "(Konu yok)"
 
+#. placeholder {0}: Math.round(credits)
+#. placeholder {1}: new Intl.NumberFormat(locale).format(Math.round(credits))
+#. placeholder {2}: new Intl.NumberFormat(locale).format(Math.round(credits))
+#: packages/i18n/src/billing.ts
+msgid "{0, plural, one {{1} credit} other {{2} credits}}"
+msgstr "{0, plural, one {{1} kredi} other {{2} kredi}}"
+
 #. placeholder {0}: item.claims
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 msgid "{0, plural, one {# claimed} other {# claimed}}"
@@ -223,6 +230,11 @@ msgstr "{0} ({1} üzeri)"
 msgid "{0} / {1} claimed"
 msgstr "{0} / {1} kullanıldı"
 
+#. placeholder {0}: candidate.name
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "{0} computer details"
+msgstr "{0} bilgisayar ayrıntıları"
+
 #. placeholder {0}: site.cookieCount
 #. placeholder {1}: site.storageCount
 #: apps/web/src/pages/settings/SpaceBrowserSyncSetting.tsx
@@ -235,10 +247,10 @@ msgstr "{0} çerez, {1} öğe"
 msgid "{0} draft"
 msgstr "{0} taslağı"
 
-#. placeholder {0}: usd(usage.extraUsd)
+#. placeholder {0}: formatCredits(extraCredits, i18n.locale)
 #: apps/web/src/components/billing/PlanUsage.tsx
-msgid "{0} extra usage left"
-msgstr "{0} ek kullanım kaldı"
+msgid "{0} extra"
+msgstr "{0} ekstra"
 
 #. placeholder {0}: parts.amount
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
@@ -278,7 +290,7 @@ msgstr "{0} çalışıyor"
 msgid "{0} KB"
 msgstr "{0} KB"
 
-#. placeholder {0}: usd(creditsUsd)
+#. placeholder {0}: formatCredits(usdToCredits(creditsUsd), i18n.locale)
 #: apps/web/src/components/billing/PlanUsage.tsx
 msgid "{0} left"
 msgstr "{0} kaldı"
@@ -287,12 +299,6 @@ msgstr "{0} kaldı"
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "{0} MB"
 msgstr "{0} MB"
-
-#. placeholder {0}: usd(media.leftCents / 100)
-#. placeholder {1}: usd(media.limitCents / 100)
-#: apps/web/src/components/billing/PlanUsage.tsx
-msgid "{0} of {1} left"
-msgstr "{0} / {1} kaldı"
 
 #. placeholder {0}: entry.label
 #. placeholder {0}: titles[role]
@@ -343,6 +349,12 @@ msgstr "{0}, {1} olarak kaydedildi"
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "{0}: {1}"
 msgstr "{0}: {1}"
+
+#. placeholder {0}: dayLabel(point.date)
+#. placeholder {1}: figure(point, "totalTokens")
+#: apps/web/src/pages/settings/UsageSettingsPanel.tsx
+msgid "{0}: {1} tokens"
+msgstr "{0}: {1} token"
 
 #. placeholder {0}: dayLabel(point.date)
 #. placeholder {1}: figure(point, "totalTokens")
@@ -666,6 +678,10 @@ msgstr "{label}, boş"
 msgid "{left} of {limit} left"
 msgstr "{left} / {limit} kaldı"
 
+#: apps/web/src/components/billing/PlanUsage.tsx
+msgid "{mediaLeftPercent}% left"
+msgstr "%{mediaLeftPercent} kaldı"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "{moreSteps, plural, one {and # more} other {and # more}}"
 msgstr "{moreSteps, plural, one {ve # tane daha} other {ve # tane daha}}"
@@ -673,6 +689,10 @@ msgstr "{moreSteps, plural, one {ve # tane daha} other {ve # tane daha}}"
 #: apps/mobile/components/settings/space-bots-model.tsx
 msgid "{moved, plural, one {# bot now uses the space default.} other {# bots now use the space default.}}"
 msgstr "{moved, plural, one {# bot artık alan varsayılanını kullanıyor.} other {# bot artık alan varsayılanını kullanıyor.}}"
+
+#: packages/i18n/src/billing.ts
+msgid "{multiple}× AI usage"
+msgstr "{multiple}× yapay zeka kullanımı"
 
 #: packages/i18n/src/billing.ts
 msgid "{multiple}× usage"
@@ -1223,6 +1243,10 @@ msgstr "1 alan"
 msgid "1 unread"
 msgstr "1 okunmamış"
 
+#: apps/web/src/components/billing/PlanControls.tsx
+msgid "2 months free"
+msgstr "2 ay ücretsiz"
+
 #: apps/mobile/components/models/model-sign-in-action.tsx
 msgid "2. Get a sign-in code"
 msgstr "2. Oturum açma kodu al"
@@ -1638,8 +1662,11 @@ msgstr "Özel ekle"
 msgid "Add domain"
 msgstr "Alan adı ekle"
 
-#: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
+msgid "Add extra credits"
+msgstr "Ekstra kredi ekle"
+
+#: apps/mobile/app/(settings)/billing.tsx
 msgid "Add extra usage"
 msgstr "Ek kullanım ekle"
 
@@ -1880,6 +1907,10 @@ msgstr "Yapay zekâ veri paylaşımı"
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "AI included"
 msgstr "Yapay zekâ dahil"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "AI included. Bring your ChatGPT, Claude, or API key anytime for unlimited usage."
+msgstr "Yapay zeka dahil. Sınırsız kullanım için istediğiniz zaman ChatGPT, Claude veya API anahtarınızı getirin."
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "AI models"
@@ -2241,7 +2272,6 @@ msgid "Always open {site}"
 msgstr "{site} sitesini her zaman aç"
 
 #: apps/mobile/app/(settings)/spending-limit.tsx
-#: apps/web/src/components/billing/PlanControls.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "Amount"
 msgstr "Tutar"
@@ -2956,6 +2986,11 @@ msgstr "Bearer token"
 msgid "Bearer token (optional)"
 msgstr "Bearer token (isteğe bağlı)"
 
+#. placeholder {0}: formatBillingAmount(annualCents, "usd", i18n.locale)
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Billed {0} yearly"
+msgstr "Yıllık {0} faturalandırılır"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -3224,6 +3259,14 @@ msgstr "Beyin etiketi"
 #: packages/i18n/src/routine-event-messages.ts
 msgid "branch"
 msgstr "dal"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Bring your ChatGPT, Claude, or API key"
+msgstr "ChatGPT, Claude veya API anahtarınızı getirin"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Bring your ChatGPT, Claude, or API key (unlimited)"
+msgstr "ChatGPT, Claude veya API anahtarınızı getirin (sınırsız)"
 
 #: apps/mobile/app/paywall.tsx
 msgid "Bring your own AI"
@@ -3935,6 +3978,11 @@ msgstr "Seç"
 msgid "Choose .zip or export file"
 msgstr ".zip veya dışa aktarma dosyası seçin"
 
+#. placeholder {0}: candidate.name
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Choose {0}"
+msgstr "{0} seç"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/bots/ask-bot-button.tsx
 msgid "Choose a bot"
@@ -3970,6 +4018,7 @@ msgid "Choose a new password"
 msgstr "Yeni bir parola seçin"
 
 #: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Choose a plan"
 msgstr "Bir plan seç"
 
@@ -4050,7 +4099,6 @@ msgstr "Dosya seç"
 msgid "Choose folder"
 msgstr "Klasör seç"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/billing/SubscriptionGate.tsx
 msgid "Choose how to use Rakazo"
 msgstr "Rakazo'yu nasıl kullanacağını seç"
@@ -4745,10 +4793,6 @@ msgstr "Yeniden bağla"
 msgid "Connect it to {app}"
 msgstr "Onu {app} uygulamasına bağla"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Connect my own"
-msgstr "Kendiminkini bağla"
-
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Connect OAuth"
 msgstr "OAuth ile bağlan"
@@ -4915,6 +4959,7 @@ msgstr "Bağlam sınırı"
 #: apps/mobile/components/vault/confirm-identity.tsx
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
+#: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
@@ -7302,6 +7347,7 @@ msgstr "Kredi bağlantıları"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/PlanControls.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
 msgid "Credits"
 msgstr "Krediler"
@@ -10357,6 +10403,10 @@ msgstr "Büyük"
 msgid "Large (uses {rate}× hours)"
 msgstr "Büyük ({rate}× saat kullanır)"
 
+#: packages/i18n/src/computer-usage.ts
+msgid "Large computer"
+msgstr "Büyük bilgisayar"
+
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Large paste"
 msgstr "Büyük yapıştırma"
@@ -11992,10 +12042,6 @@ msgstr "Yapılandırılmış yapay zekâ hizmeti yok."
 msgid "No answer"
 msgstr "Yanıt yok"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "No API key needed. AI usage included."
-msgstr "API anahtarı gerekmez. Yapay zekâ kullanımı dahil."
-
 #: apps/web/src/pages/routines/routine-editor/app-trigger-card.tsx
 msgid "No app accounts connected yet."
 msgstr "Henüz bağlı uygulama hesabı yok."
@@ -12710,8 +12756,8 @@ msgid "One-time purchase. Credits do not expire."
 msgstr "Tek seferlik satın alma. Krediler sona ermez."
 
 #: apps/web/src/components/billing/ModelCredits.tsx
-msgid "One-time purchase. Used after your monthly usage and does not expire."
-msgstr "Tek seferlik satın alma. Aylık kullanımından sonra kullanılır ve süresi dolmaz."
+msgid "One-time purchase. Used after your monthly allowance and never expires."
+msgstr "Tek seferlik satın alma. Aylık hakkınız bittikten sonra kullanılır ve hiç sona ermez."
 
 #: apps/web/src/pages/routines/routine-editor/access-note.tsx
 msgid "Only {name} can change this routine."
@@ -13658,6 +13704,7 @@ msgid "Plain HTTP does not pair this computer. Use HTTPS, or a loopback server."
 msgstr "Düz HTTP bu bilgisayarı eşleştirmez. HTTPS veya bir loopback sunucusu kullan."
 
 #: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/ModelCredits.tsx
 #: apps/web/src/components/billing/PlanControls.tsx
 msgid "Plan"
 msgstr "Plan"
@@ -14056,6 +14103,10 @@ msgstr "Yağmur şapkası"
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Rakazo"
 msgstr "Rakazo"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Rakazo Cloud"
+msgstr "Rakazo Cloud"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -17088,6 +17139,10 @@ msgstr "SSO geçici olarak kullanılamıyor. Yeniden deneyin."
 msgid "Standard"
 msgstr "Standart"
 
+#: packages/i18n/src/computer-usage.ts
+msgid "Standard computer"
+msgstr "Standart bilgisayar"
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ComputerUsage.tsx
 msgid "Standard hours by computer"
@@ -17348,14 +17403,6 @@ msgstr "Aylık {price} ile abone ol"
 #: apps/mobile/app/paywall.tsx
 msgid "Subscribe on the web"
 msgstr "Web'de abone ol"
-
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Subscribe to AI included"
-msgstr "Yapay zekâ dahil planına abone ol"
-
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Subscribe with your own AI"
-msgstr "Kendi yapay zekânla abone ol"
 
 #: apps/mobile/lib/auth/use-subscription-sign-in.ts
 msgid "Subscription connected."
@@ -19069,6 +19116,10 @@ msgstr "Yükselt"
 msgid "Upgrade now"
 msgstr "Şimdi yükselt"
 
+#: apps/web/src/components/billing/ModelCredits.tsx
+msgid "Upgrade your plan, add extra credits, or connect your own AI for unlimited usage."
+msgstr "Sınırsız kullanım için planınızı yükseltin, ekstra kredi ekleyin veya kendi yapay zekanızı bağlayın."
+
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Upload"
 msgstr "Yükle"
@@ -19908,10 +19959,6 @@ msgstr "Bu telefon bilgisayarınızla aynı Wi-Fi ağına bağlıyken çalışı
 msgid "Works with"
 msgstr "Uyumlu uygulamalar"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Works with your ChatGPT or Claude plan."
-msgstr "ChatGPT veya Claude aboneliğinle çalışır."
-
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Workspace"
 msgstr "Çalışma alanı"
@@ -19938,6 +19985,10 @@ msgstr "Elle yaz"
 #: apps/mobile/app/routine.tsx
 msgid "Write what this routine should do."
 msgstr "Bu rutinin ne yapması gerektiğini yaz."
+
+#: packages/i18n/src/computer-usage.ts
+msgid "XL computer"
+msgstr "XL bilgisayar"
 
 #: packages/i18n/src/billing.ts
 msgid "year"
@@ -20186,10 +20237,6 @@ msgstr "OpenRouter sağlayıcınız"
 #: apps/web/src/components/spaces/SharedSpaceRules.tsx
 msgid "Your other spaces stay private"
 msgstr "Diğer alanların gizli kalır"
-
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Your own AI"
-msgstr "Kendi yapay zekân"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your plan becomes {annualPrice} / year when your trial ends."

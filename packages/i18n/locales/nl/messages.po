@@ -99,6 +99,13 @@ msgstr " (ongelezen)"
 msgid "(No subject)"
 msgstr "(Geen onderwerp)"
 
+#. placeholder {0}: Math.round(credits)
+#. placeholder {1}: new Intl.NumberFormat(locale).format(Math.round(credits))
+#. placeholder {2}: new Intl.NumberFormat(locale).format(Math.round(credits))
+#: packages/i18n/src/billing.ts
+msgid "{0, plural, one {{1} credit} other {{2} credits}}"
+msgstr "{0, plural, one {{1} credit} other {{2} credits}}"
+
 #. placeholder {0}: item.claims
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 msgid "{0, plural, one {# claimed} other {# claimed}}"
@@ -223,6 +230,11 @@ msgstr "{0} (meer dan {1})"
 msgid "{0} / {1} claimed"
 msgstr "{0} / {1} geclaimd"
 
+#. placeholder {0}: candidate.name
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "{0} computer details"
+msgstr "Details van {0}-computer"
+
 #. placeholder {0}: site.cookieCount
 #. placeholder {1}: site.storageCount
 #: apps/web/src/pages/settings/SpaceBrowserSyncSetting.tsx
@@ -235,10 +247,10 @@ msgstr "{0} cookies, {1} items"
 msgid "{0} draft"
 msgstr "{0}-concept"
 
-#. placeholder {0}: usd(usage.extraUsd)
+#. placeholder {0}: formatCredits(extraCredits, i18n.locale)
 #: apps/web/src/components/billing/PlanUsage.tsx
-msgid "{0} extra usage left"
-msgstr "{0} extra gebruik over"
+msgid "{0} extra"
+msgstr "{0} extra"
 
 #. placeholder {0}: parts.amount
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
@@ -278,7 +290,7 @@ msgstr "{0} draait"
 msgid "{0} KB"
 msgstr "{0} KB"
 
-#. placeholder {0}: usd(creditsUsd)
+#. placeholder {0}: formatCredits(usdToCredits(creditsUsd), i18n.locale)
 #: apps/web/src/components/billing/PlanUsage.tsx
 msgid "{0} left"
 msgstr "Nog {0} over"
@@ -287,12 +299,6 @@ msgstr "Nog {0} over"
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "{0} MB"
 msgstr "{0} MB"
-
-#. placeholder {0}: usd(media.leftCents / 100)
-#. placeholder {1}: usd(media.limitCents / 100)
-#: apps/web/src/components/billing/PlanUsage.tsx
-msgid "{0} of {1} left"
-msgstr "Nog {0} van {1} over"
 
 #. placeholder {0}: entry.label
 #. placeholder {0}: titles[role]
@@ -343,6 +349,12 @@ msgstr "{0}, opgeslagen als {1}"
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "{0}: {1}"
 msgstr "{0}: {1}"
+
+#. placeholder {0}: dayLabel(point.date)
+#. placeholder {1}: figure(point, "totalTokens")
+#: apps/web/src/pages/settings/UsageSettingsPanel.tsx
+msgid "{0}: {1} tokens"
+msgstr "{0}: {1} tokens"
 
 #. placeholder {0}: dayLabel(point.date)
 #. placeholder {1}: figure(point, "totalTokens")
@@ -666,6 +678,10 @@ msgstr "{label}, leeg"
 msgid "{left} of {limit} left"
 msgstr "Nog {left} van {limit} over"
 
+#: apps/web/src/components/billing/PlanUsage.tsx
+msgid "{mediaLeftPercent}% left"
+msgstr "Nog {mediaLeftPercent}% over"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "{moreSteps, plural, one {and # more} other {and # more}}"
 msgstr "{moreSteps, plural, one {en nog #} other {en nog #}}"
@@ -673,6 +689,10 @@ msgstr "{moreSteps, plural, one {en nog #} other {en nog #}}"
 #: apps/mobile/components/settings/space-bots-model.tsx
 msgid "{moved, plural, one {# bot now uses the space default.} other {# bots now use the space default.}}"
 msgstr "{moved, plural, one {# bot gebruikt nu de spacestandaard.} other {# bots gebruiken nu de spacestandaard.}}"
+
+#: packages/i18n/src/billing.ts
+msgid "{multiple}× AI usage"
+msgstr "{multiple}× AI-gebruik"
 
 #: packages/i18n/src/billing.ts
 msgid "{multiple}× usage"
@@ -1223,6 +1243,10 @@ msgstr "1 space"
 msgid "1 unread"
 msgstr "1 ongelezen"
 
+#: apps/web/src/components/billing/PlanControls.tsx
+msgid "2 months free"
+msgstr "2 maanden gratis"
+
 #: apps/mobile/components/models/model-sign-in-action.tsx
 msgid "2. Get a sign-in code"
 msgstr "2. Aanmeldcode ophalen"
@@ -1638,8 +1662,11 @@ msgstr "Eigen toevoegen"
 msgid "Add domain"
 msgstr "Domein toevoegen"
 
-#: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
+msgid "Add extra credits"
+msgstr "Extra credits toevoegen"
+
+#: apps/mobile/app/(settings)/billing.tsx
 msgid "Add extra usage"
 msgstr "Extra gebruik toevoegen"
 
@@ -1880,6 +1907,10 @@ msgstr "AI-gegevensdeling"
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "AI included"
 msgstr "AI inbegrepen"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "AI included. Bring your ChatGPT, Claude, or API key anytime for unlimited usage."
+msgstr "AI inbegrepen. Gebruik op elk moment je eigen ChatGPT, Claude of API-sleutel voor onbeperkt gebruik."
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "AI models"
@@ -2241,7 +2272,6 @@ msgid "Always open {site}"
 msgstr "{site} altijd openen"
 
 #: apps/mobile/app/(settings)/spending-limit.tsx
-#: apps/web/src/components/billing/PlanControls.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "Amount"
 msgstr "Bedrag"
@@ -2956,6 +2986,11 @@ msgstr "Bearer-token"
 msgid "Bearer token (optional)"
 msgstr "Bearer-token (optioneel)"
 
+#. placeholder {0}: formatBillingAmount(annualCents, "usd", i18n.locale)
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Billed {0} yearly"
+msgstr "{0} per jaar gefactureerd"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -3224,6 +3259,14 @@ msgstr "Breinlabel"
 #: packages/i18n/src/routine-event-messages.ts
 msgid "branch"
 msgstr "branch"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Bring your ChatGPT, Claude, or API key"
+msgstr "Gebruik je eigen ChatGPT, Claude of API-sleutel"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Bring your ChatGPT, Claude, or API key (unlimited)"
+msgstr "Gebruik je eigen ChatGPT, Claude of API-sleutel (onbeperkt)"
 
 #: apps/mobile/app/paywall.tsx
 msgid "Bring your own AI"
@@ -3935,6 +3978,11 @@ msgstr "Kiezen"
 msgid "Choose .zip or export file"
 msgstr "Kies een .zip- of exportbestand"
 
+#. placeholder {0}: candidate.name
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Choose {0}"
+msgstr "Kies {0}"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/bots/ask-bot-button.tsx
 msgid "Choose a bot"
@@ -3970,6 +4018,7 @@ msgid "Choose a new password"
 msgstr "Kies een nieuw wachtwoord"
 
 #: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Choose a plan"
 msgstr "Kies een abonnement"
 
@@ -4050,7 +4099,6 @@ msgstr "Bestand kiezen"
 msgid "Choose folder"
 msgstr "Map kiezen"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/billing/SubscriptionGate.tsx
 msgid "Choose how to use Rakazo"
 msgstr "Kies hoe je Rakazo gebruikt"
@@ -4745,10 +4793,6 @@ msgstr "Opnieuw koppelen"
 msgid "Connect it to {app}"
 msgstr "Koppel het aan {app}"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Connect my own"
-msgstr "Mijn eigen koppelen"
-
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Connect OAuth"
 msgstr "OAuth koppelen"
@@ -4915,6 +4959,7 @@ msgstr "Contextlimiet"
 #: apps/mobile/components/vault/confirm-identity.tsx
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
+#: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
@@ -7302,6 +7347,7 @@ msgstr "Tegoedlinks"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/PlanControls.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
 msgid "Credits"
 msgstr "Tegoed"
@@ -10357,6 +10403,10 @@ msgstr "Groot"
 msgid "Large (uses {rate}× hours)"
 msgstr "Groot (verbruikt {rate}× zoveel uren)"
 
+#: packages/i18n/src/computer-usage.ts
+msgid "Large computer"
+msgstr "Grote computer"
+
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Large paste"
 msgstr "Grote geplakte tekst"
@@ -11992,10 +12042,6 @@ msgstr "Geen AI-diensten geconfigureerd."
 msgid "No answer"
 msgstr "Geen gehoor"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "No API key needed. AI usage included."
-msgstr "Geen API-sleutel nodig. AI-gebruik inbegrepen."
-
 #: apps/web/src/pages/routines/routine-editor/app-trigger-card.tsx
 msgid "No app accounts connected yet."
 msgstr "Er zijn nog geen app-accounts gekoppeld."
@@ -12710,8 +12756,8 @@ msgid "One-time purchase. Credits do not expire."
 msgstr "Eenmalige aankoop. Tegoed vervalt niet."
 
 #: apps/web/src/components/billing/ModelCredits.tsx
-msgid "One-time purchase. Used after your monthly usage and does not expire."
-msgstr "Eenmalige aankoop. Wordt gebruikt na je maandelijkse gebruik en verloopt niet."
+msgid "One-time purchase. Used after your monthly allowance and never expires."
+msgstr "Eenmalige aankoop. Wordt gebruikt na je maandelijkse tegoed en verloopt nooit."
 
 #: apps/web/src/pages/routines/routine-editor/access-note.tsx
 msgid "Only {name} can change this routine."
@@ -13658,6 +13704,7 @@ msgid "Plain HTTP does not pair this computer. Use HTTPS, or a loopback server."
 msgstr "Met gewone HTTP wordt deze computer niet gekoppeld. Gebruik HTTPS of een loopbackserver."
 
 #: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/ModelCredits.tsx
 #: apps/web/src/components/billing/PlanControls.tsx
 msgid "Plan"
 msgstr "Abonnement"
@@ -14056,6 +14103,10 @@ msgstr "Regenhoed"
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Rakazo"
 msgstr "Rakazo"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Rakazo Cloud"
+msgstr "Rakazo Cloud"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -17088,6 +17139,10 @@ msgstr "SSO is tijdelijk niet beschikbaar. Probeer het opnieuw."
 msgid "Standard"
 msgstr "Standaard"
 
+#: packages/i18n/src/computer-usage.ts
+msgid "Standard computer"
+msgstr "Standaardcomputer"
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ComputerUsage.tsx
 msgid "Standard hours by computer"
@@ -17348,14 +17403,6 @@ msgstr "Abonneren voor {price} / maand"
 #: apps/mobile/app/paywall.tsx
 msgid "Subscribe on the web"
 msgstr "Abonneer je op het web"
-
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Subscribe to AI included"
-msgstr "Abonneren op AI inbegrepen"
-
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Subscribe with your own AI"
-msgstr "Abonneren met je eigen AI"
 
 #: apps/mobile/lib/auth/use-subscription-sign-in.ts
 msgid "Subscription connected."
@@ -19069,6 +19116,10 @@ msgstr "Upgraden"
 msgid "Upgrade now"
 msgstr "Nu upgraden"
 
+#: apps/web/src/components/billing/ModelCredits.tsx
+msgid "Upgrade your plan, add extra credits, or connect your own AI for unlimited usage."
+msgstr "Upgrade je abonnement, voeg extra credits toe of koppel je eigen AI voor onbeperkt gebruik."
+
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Upload"
 msgstr "Uploaden"
@@ -19908,10 +19959,6 @@ msgstr "Werkt zolang deze telefoon op hetzelfde wifinetwerk zit als je computer.
 msgid "Works with"
 msgstr "Werkt met"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Works with your ChatGPT or Claude plan."
-msgstr "Werkt met je ChatGPT- of Claude-abonnement."
-
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Workspace"
 msgstr "Werkruimte"
@@ -19938,6 +19985,10 @@ msgstr "Handmatig schrijven"
 #: apps/mobile/app/routine.tsx
 msgid "Write what this routine should do."
 msgstr "Schrijf wat deze routine moet doen."
+
+#: packages/i18n/src/computer-usage.ts
+msgid "XL computer"
+msgstr "XL-computer"
 
 #: packages/i18n/src/billing.ts
 msgid "year"
@@ -20186,10 +20237,6 @@ msgstr "Jouw OpenRouter"
 #: apps/web/src/components/spaces/SharedSpaceRules.tsx
 msgid "Your other spaces stay private"
 msgstr "Je andere spaces blijven privé"
-
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Your own AI"
-msgstr "Je eigen AI"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your plan becomes {annualPrice} / year when your trial ends."

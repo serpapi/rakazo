@@ -99,6 +99,13 @@ msgstr " (לא נקראה)"
 msgid "(No subject)"
 msgstr "(ללא נושא)"
 
+#. placeholder {0}: Math.round(credits)
+#. placeholder {1}: new Intl.NumberFormat(locale).format(Math.round(credits))
+#. placeholder {2}: new Intl.NumberFormat(locale).format(Math.round(credits))
+#: packages/i18n/src/billing.ts
+msgid "{0, plural, one {{1} credit} other {{2} credits}}"
+msgstr "{0, plural, one {קרדיט {1}} two {{2} קרדיטים} other {{2} קרדיטים}}"
+
 #. placeholder {0}: item.claims
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 msgid "{0, plural, one {# claimed} other {# claimed}}"
@@ -223,6 +230,11 @@ msgstr "{0} (מעל {1})"
 msgid "{0} / {1} claimed"
 msgstr "{0} / {1} מומשו"
 
+#. placeholder {0}: candidate.name
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "{0} computer details"
+msgstr "פרטי המחשב {0}"
+
 #. placeholder {0}: site.cookieCount
 #. placeholder {1}: site.storageCount
 #: apps/web/src/pages/settings/SpaceBrowserSyncSetting.tsx
@@ -235,10 +247,10 @@ msgstr "{0} קובצי cookie, {1} פריטים"
 msgid "{0} draft"
 msgstr "טיוטת {0}"
 
-#. placeholder {0}: usd(usage.extraUsd)
+#. placeholder {0}: formatCredits(extraCredits, i18n.locale)
 #: apps/web/src/components/billing/PlanUsage.tsx
-msgid "{0} extra usage left"
-msgstr "נותר שימוש נוסף בשווי {0}"
+msgid "{0} extra"
+msgstr "{0} נוספים"
 
 #. placeholder {0}: parts.amount
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
@@ -278,7 +290,7 @@ msgstr "{0} פעיל"
 msgid "{0} KB"
 msgstr "{0} KB"
 
-#. placeholder {0}: usd(creditsUsd)
+#. placeholder {0}: formatCredits(usdToCredits(creditsUsd), i18n.locale)
 #: apps/web/src/components/billing/PlanUsage.tsx
 msgid "{0} left"
 msgstr "נותרו {0}"
@@ -287,12 +299,6 @@ msgstr "נותרו {0}"
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "{0} MB"
 msgstr "{0} MB"
-
-#. placeholder {0}: usd(media.leftCents / 100)
-#. placeholder {1}: usd(media.limitCents / 100)
-#: apps/web/src/components/billing/PlanUsage.tsx
-msgid "{0} of {1} left"
-msgstr "נותרו {0} מתוך {1}"
 
 #. placeholder {0}: entry.label
 #. placeholder {0}: titles[role]
@@ -343,6 +349,12 @@ msgstr "{0}, נשמר בשם {1}"
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "{0}: {1}"
 msgstr "{0}: {1}"
+
+#. placeholder {0}: dayLabel(point.date)
+#. placeholder {1}: figure(point, "totalTokens")
+#: apps/web/src/pages/settings/UsageSettingsPanel.tsx
+msgid "{0}: {1} tokens"
+msgstr "{0}: {1} טוקנים"
 
 #. placeholder {0}: dayLabel(point.date)
 #. placeholder {1}: figure(point, "totalTokens")
@@ -666,6 +678,10 @@ msgstr "{label}, ריק"
 msgid "{left} of {limit} left"
 msgstr "נותרו {left} מתוך {limit}"
 
+#: apps/web/src/components/billing/PlanUsage.tsx
+msgid "{mediaLeftPercent}% left"
+msgstr "נותרו {mediaLeftPercent}%"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "{moreSteps, plural, one {and # more} other {and # more}}"
 msgstr "{moreSteps, plural, one {ועוד אחד} two {ועוד #} other {ועוד #}}"
@@ -673,6 +689,10 @@ msgstr "{moreSteps, plural, one {ועוד אחד} two {ועוד #} other {ועו
 #: apps/mobile/components/settings/space-bots-model.tsx
 msgid "{moved, plural, one {# bot now uses the space default.} other {# bots now use the space default.}}"
 msgstr "{moved, plural, one {# בוט משתמש עכשיו בברירת המחדל של המרחב.} two {# בוטים משתמשים עכשיו בברירת המחדל של המרחב.} other {# בוטים משתמשים עכשיו בברירת המחדל של המרחב.}}"
+
+#: packages/i18n/src/billing.ts
+msgid "{multiple}× AI usage"
+msgstr "שימוש ב-AI פי {multiple}"
 
 #: packages/i18n/src/billing.ts
 msgid "{multiple}× usage"
@@ -1223,6 +1243,10 @@ msgstr "מרחב אחד"
 msgid "1 unread"
 msgstr "1 לא נקראה"
 
+#: apps/web/src/components/billing/PlanControls.tsx
+msgid "2 months free"
+msgstr "חודשיים בחינם"
+
 #: apps/mobile/components/models/model-sign-in-action.tsx
 msgid "2. Get a sign-in code"
 msgstr "2. קבלת קוד התחברות"
@@ -1638,8 +1662,11 @@ msgstr "הוספה מותאמת אישית"
 msgid "Add domain"
 msgstr "הוספת דומיין"
 
-#: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
+msgid "Add extra credits"
+msgstr "הוספת קרדיטים נוספים"
+
+#: apps/mobile/app/(settings)/billing.tsx
 msgid "Add extra usage"
 msgstr "הוספת שימוש נוסף"
 
@@ -1880,6 +1907,10 @@ msgstr "שיתוף נתונים עם AI"
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "AI included"
 msgstr "AI כלול"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "AI included. Bring your ChatGPT, Claude, or API key anytime for unlimited usage."
+msgstr "AI כלול. אפשר להביא בכל עת חשבון ChatGPT, Claude או מפתח API לשימוש ללא הגבלה."
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "AI models"
@@ -2241,7 +2272,6 @@ msgid "Always open {site}"
 msgstr "תמיד לפתוח את {site}"
 
 #: apps/mobile/app/(settings)/spending-limit.tsx
-#: apps/web/src/components/billing/PlanControls.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "Amount"
 msgstr "סכום"
@@ -2956,6 +2986,11 @@ msgstr "Bearer token"
 msgid "Bearer token (optional)"
 msgstr "Bearer token (אופציונלי)"
 
+#. placeholder {0}: formatBillingAmount(annualCents, "usd", i18n.locale)
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Billed {0} yearly"
+msgstr "החיוב הוא {0} בשנה"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -3224,6 +3259,14 @@ msgstr "תווית Brain"
 #: packages/i18n/src/routine-event-messages.ts
 msgid "branch"
 msgstr "ענף"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Bring your ChatGPT, Claude, or API key"
+msgstr "הביאו את ChatGPT, Claude או מפתח API משלכם"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Bring your ChatGPT, Claude, or API key (unlimited)"
+msgstr "הביאו את ChatGPT, Claude או מפתח API משלכם (ללא הגבלה)"
 
 #: apps/mobile/app/paywall.tsx
 msgid "Bring your own AI"
@@ -3935,6 +3978,11 @@ msgstr "בחירה"
 msgid "Choose .zip or export file"
 msgstr "בחירת קובץ .zip או קובץ ייצוא"
 
+#. placeholder {0}: candidate.name
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Choose {0}"
+msgstr "בחירת {0}"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/bots/ask-bot-button.tsx
 msgid "Choose a bot"
@@ -3970,6 +4018,7 @@ msgid "Choose a new password"
 msgstr "בחירת סיסמה חדשה"
 
 #: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Choose a plan"
 msgstr "בחירת תוכנית"
 
@@ -4050,7 +4099,6 @@ msgstr "בחירת קובץ"
 msgid "Choose folder"
 msgstr "בחירת תיקייה"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/billing/SubscriptionGate.tsx
 msgid "Choose how to use Rakazo"
 msgstr "בחירת אופן השימוש ב-Rakazo"
@@ -4745,10 +4793,6 @@ msgstr "יש לחבר מחדש"
 msgid "Connect it to {app}"
 msgstr "יש לחבר אותו אל {app}"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Connect my own"
-msgstr "חיבור משלי"
-
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Connect OAuth"
 msgstr "חיבור OAuth"
@@ -4915,6 +4959,7 @@ msgstr "מגבלת הקשר"
 #: apps/mobile/components/vault/confirm-identity.tsx
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
+#: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
@@ -7302,6 +7347,7 @@ msgstr "קישורי קרדיט"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/PlanControls.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
 msgid "Credits"
 msgstr "קרדיטים"
@@ -10357,6 +10403,10 @@ msgstr "גדול"
 msgid "Large (uses {rate}× hours)"
 msgstr "גדול (צורך פי {rate} שעות)"
 
+#: packages/i18n/src/computer-usage.ts
+msgid "Large computer"
+msgstr "מחשב גדול"
+
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Large paste"
 msgstr "הדבקה גדולה"
@@ -11992,10 +12042,6 @@ msgstr "לא הוגדרו שירותי AI."
 msgid "No answer"
 msgstr "אין מענה"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "No API key needed. AI usage included."
-msgstr "אין צורך במפתח API. השימוש ב-AI כלול."
-
 #: apps/web/src/pages/routines/routine-editor/app-trigger-card.tsx
 msgid "No app accounts connected yet."
 msgstr "עדיין לא חוברו חשבונות אפליקציה."
@@ -12710,8 +12756,8 @@ msgid "One-time purchase. Credits do not expire."
 msgstr "רכישה חד-פעמית. הקרדיטים לא פגים."
 
 #: apps/web/src/components/billing/ModelCredits.tsx
-msgid "One-time purchase. Used after your monthly usage and does not expire."
-msgstr "רכישה חד-פעמית. משמשת אחרי ניצול השימוש החודשי ואינה פגה."
+msgid "One-time purchase. Used after your monthly allowance and never expires."
+msgstr "רכישה חד-פעמית. מנוצלת לאחר המכסה החודשית ואינה פגה לעולם."
 
 #: apps/web/src/pages/routines/routine-editor/access-note.tsx
 msgid "Only {name} can change this routine."
@@ -13658,6 +13704,7 @@ msgid "Plain HTTP does not pair this computer. Use HTTPS, or a loopback server."
 msgstr "HTTP רגיל לא מצמיד את המחשב הזה. יש להשתמש ב-HTTPS או בשרת loopback."
 
 #: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/ModelCredits.tsx
 #: apps/web/src/components/billing/PlanControls.tsx
 msgid "Plan"
 msgstr "תוכנית"
@@ -14056,6 +14103,10 @@ msgstr "כובע גשם"
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Rakazo"
 msgstr "Rakazo"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Rakazo Cloud"
+msgstr "Rakazo Cloud"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -17088,6 +17139,10 @@ msgstr "SSO אינו זמין כרגע. אפשר לנסות שוב."
 msgid "Standard"
 msgstr "רגיל"
 
+#: packages/i18n/src/computer-usage.ts
+msgid "Standard computer"
+msgstr "מחשב רגיל"
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ComputerUsage.tsx
 msgid "Standard hours by computer"
@@ -17348,14 +17403,6 @@ msgstr "הרשמה במחיר {price} לחודש"
 #: apps/mobile/app/paywall.tsx
 msgid "Subscribe on the web"
 msgstr "להרשמה באתר"
-
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Subscribe to AI included"
-msgstr "הרשמה למנוי עם AI כלול"
-
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Subscribe with your own AI"
-msgstr "הרשמה למנוי עם ה-AI שלך"
 
 #: apps/mobile/lib/auth/use-subscription-sign-in.ts
 msgid "Subscription connected."
@@ -19069,6 +19116,10 @@ msgstr "שדרוג"
 msgid "Upgrade now"
 msgstr "שדרוג עכשיו"
 
+#: apps/web/src/components/billing/ModelCredits.tsx
+msgid "Upgrade your plan, add extra credits, or connect your own AI for unlimited usage."
+msgstr "אפשר לשדרג את התוכנית, להוסיף קרדיטים נוספים או לחבר AI משלכם לשימוש ללא הגבלה."
+
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Upload"
 msgstr "העלאה"
@@ -19908,10 +19959,6 @@ msgstr "החיבור פועל כל עוד הטלפון והמחשב שלך מח�
 msgid "Works with"
 msgstr "עובד עם"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Works with your ChatGPT or Claude plan."
-msgstr "עובד עם המינוי שלך ל-ChatGPT או ל-Claude."
-
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Workspace"
 msgstr "סביבת עבודה"
@@ -19938,6 +19985,10 @@ msgstr "כתיבה ידנית"
 #: apps/mobile/app/routine.tsx
 msgid "Write what this routine should do."
 msgstr "יש לכתוב מה הרוטינה הזו צריכה לעשות."
+
+#: packages/i18n/src/computer-usage.ts
+msgid "XL computer"
+msgstr "מחשב XL"
 
 #: packages/i18n/src/billing.ts
 msgid "year"
@@ -20186,10 +20237,6 @@ msgstr "OpenRouter"
 #: apps/web/src/components/spaces/SharedSpaceRules.tsx
 msgid "Your other spaces stay private"
 msgstr "המרחבים האחרים שלך נשארים פרטיים"
-
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Your own AI"
-msgstr "AI משלך"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your plan becomes {annualPrice} / year when your trial ends."

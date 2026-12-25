@@ -99,6 +99,13 @@ msgstr " (अपठित)"
 msgid "(No subject)"
 msgstr "(कोई विषय नहीं)"
 
+#. placeholder {0}: Math.round(credits)
+#. placeholder {1}: new Intl.NumberFormat(locale).format(Math.round(credits))
+#. placeholder {2}: new Intl.NumberFormat(locale).format(Math.round(credits))
+#: packages/i18n/src/billing.ts
+msgid "{0, plural, one {{1} credit} other {{2} credits}}"
+msgstr "{0, plural, one {{1} क्रेडिट} other {{2} क्रेडिट}}"
+
 #. placeholder {0}: item.claims
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 msgid "{0, plural, one {# claimed} other {# claimed}}"
@@ -223,6 +230,11 @@ msgstr "{0} ({1} से अधिक)"
 msgid "{0} / {1} claimed"
 msgstr "{0} / {1} क्लेम किए गए"
 
+#. placeholder {0}: candidate.name
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "{0} computer details"
+msgstr "{0} कंप्यूटर का विवरण"
+
 #. placeholder {0}: site.cookieCount
 #. placeholder {1}: site.storageCount
 #: apps/web/src/pages/settings/SpaceBrowserSyncSetting.tsx
@@ -235,10 +247,10 @@ msgstr "{0} कुकी, {1} आइटम"
 msgid "{0} draft"
 msgstr "{0} ड्राफ़्ट"
 
-#. placeholder {0}: usd(usage.extraUsd)
+#. placeholder {0}: formatCredits(extraCredits, i18n.locale)
 #: apps/web/src/components/billing/PlanUsage.tsx
-msgid "{0} extra usage left"
-msgstr "{0} अतिरिक्त उपयोग बाकी"
+msgid "{0} extra"
+msgstr "{0} अतिरिक्त"
 
 #. placeholder {0}: parts.amount
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
@@ -278,7 +290,7 @@ msgstr "{0} चल रहा है"
 msgid "{0} KB"
 msgstr "{0} KB"
 
-#. placeholder {0}: usd(creditsUsd)
+#. placeholder {0}: formatCredits(usdToCredits(creditsUsd), i18n.locale)
 #: apps/web/src/components/billing/PlanUsage.tsx
 msgid "{0} left"
 msgstr "{0} शेष"
@@ -287,12 +299,6 @@ msgstr "{0} शेष"
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "{0} MB"
 msgstr "{0} MB"
-
-#. placeholder {0}: usd(media.leftCents / 100)
-#. placeholder {1}: usd(media.limitCents / 100)
-#: apps/web/src/components/billing/PlanUsage.tsx
-msgid "{0} of {1} left"
-msgstr "{1} में से {0} शेष"
 
 #. placeholder {0}: entry.label
 #. placeholder {0}: titles[role]
@@ -343,6 +349,12 @@ msgstr "{0}, {1} के नाम से सहेजा गया"
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "{0}: {1}"
 msgstr "{0}: {1}"
+
+#. placeholder {0}: dayLabel(point.date)
+#. placeholder {1}: figure(point, "totalTokens")
+#: apps/web/src/pages/settings/UsageSettingsPanel.tsx
+msgid "{0}: {1} tokens"
+msgstr "{0}: {1} टोकन"
 
 #. placeholder {0}: dayLabel(point.date)
 #. placeholder {1}: figure(point, "totalTokens")
@@ -666,6 +678,10 @@ msgstr "{label}, खाली"
 msgid "{left} of {limit} left"
 msgstr "{limit} में से {left} शेष"
 
+#: apps/web/src/components/billing/PlanUsage.tsx
+msgid "{mediaLeftPercent}% left"
+msgstr "{mediaLeftPercent}% बाकी"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "{moreSteps, plural, one {and # more} other {and # more}}"
 msgstr "{moreSteps, plural, one {और # अन्य} other {और # अन्य}}"
@@ -673,6 +689,10 @@ msgstr "{moreSteps, plural, one {और # अन्य} other {और # अन�
 #: apps/mobile/components/settings/space-bots-model.tsx
 msgid "{moved, plural, one {# bot now uses the space default.} other {# bots now use the space default.}}"
 msgstr "{moved, plural, one {# बॉट अब स्पेस डिफ़ॉल्ट का उपयोग करता है।} other {# बॉट अब स्पेस डिफ़ॉल्ट का उपयोग करते हैं।}}"
+
+#: packages/i18n/src/billing.ts
+msgid "{multiple}× AI usage"
+msgstr "{multiple}× AI उपयोग"
 
 #: packages/i18n/src/billing.ts
 msgid "{multiple}× usage"
@@ -1223,6 +1243,10 @@ msgstr "1 स्पेस"
 msgid "1 unread"
 msgstr "1 अपठित"
 
+#: apps/web/src/components/billing/PlanControls.tsx
+msgid "2 months free"
+msgstr "2 महीने मुफ़्त"
+
 #: apps/mobile/components/models/model-sign-in-action.tsx
 msgid "2. Get a sign-in code"
 msgstr "2. साइन-इन कोड पाएँ"
@@ -1638,8 +1662,11 @@ msgstr "कस्टम जोड़ें"
 msgid "Add domain"
 msgstr "डोमेन जोड़ें"
 
-#: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
+msgid "Add extra credits"
+msgstr "अतिरिक्त क्रेडिट जोड़ें"
+
+#: apps/mobile/app/(settings)/billing.tsx
 msgid "Add extra usage"
 msgstr "अतिरिक्त उपयोग जोड़ें"
 
@@ -1880,6 +1907,10 @@ msgstr "AI डेटा शेयरिंग"
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "AI included"
 msgstr "AI शामिल"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "AI included. Bring your ChatGPT, Claude, or API key anytime for unlimited usage."
+msgstr "AI शामिल है। असीमित उपयोग के लिए कभी भी अपना ChatGPT, Claude या API key लाएँ।"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "AI models"
@@ -2241,7 +2272,6 @@ msgid "Always open {site}"
 msgstr "{site} हमेशा खोलें"
 
 #: apps/mobile/app/(settings)/spending-limit.tsx
-#: apps/web/src/components/billing/PlanControls.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "Amount"
 msgstr "राशि"
@@ -2956,6 +2986,11 @@ msgstr "बियरर टोकन"
 msgid "Bearer token (optional)"
 msgstr "बियरर टोकन (वैकल्पिक)"
 
+#. placeholder {0}: formatBillingAmount(annualCents, "usd", i18n.locale)
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Billed {0} yearly"
+msgstr "सालाना {0} का बिल"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -3224,6 +3259,14 @@ msgstr "ब्रेन लेबल"
 #: packages/i18n/src/routine-event-messages.ts
 msgid "branch"
 msgstr "ब्रांच"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Bring your ChatGPT, Claude, or API key"
+msgstr "अपना ChatGPT, Claude या API key लाएँ"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Bring your ChatGPT, Claude, or API key (unlimited)"
+msgstr "अपना ChatGPT, Claude या API key लाएँ (असीमित)"
 
 #: apps/mobile/app/paywall.tsx
 msgid "Bring your own AI"
@@ -3935,6 +3978,11 @@ msgstr "चुनें"
 msgid "Choose .zip or export file"
 msgstr ".zip या एक्सपोर्ट फ़ाइल चुनें"
 
+#. placeholder {0}: candidate.name
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Choose {0}"
+msgstr "{0} चुनें"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/bots/ask-bot-button.tsx
 msgid "Choose a bot"
@@ -3970,6 +4018,7 @@ msgid "Choose a new password"
 msgstr "नया पासवर्ड चुनें"
 
 #: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Choose a plan"
 msgstr "प्लान चुनें"
 
@@ -4050,7 +4099,6 @@ msgstr "फ़ाइल चुनें"
 msgid "Choose folder"
 msgstr "फ़ोल्डर चुनें"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/billing/SubscriptionGate.tsx
 msgid "Choose how to use Rakazo"
 msgstr "चुनें कि Rakazo का उपयोग कैसे करें"
@@ -4745,10 +4793,6 @@ msgstr "इसे फिर से कनेक्ट करें"
 msgid "Connect it to {app}"
 msgstr "इसे {app} से कनेक्ट करें"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Connect my own"
-msgstr "अपना कनेक्ट करें"
-
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Connect OAuth"
 msgstr "OAuth कनेक्ट करें"
@@ -4915,6 +4959,7 @@ msgstr "कॉन्टेक्स्ट सीमा"
 #: apps/mobile/components/vault/confirm-identity.tsx
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
+#: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
@@ -7302,6 +7347,7 @@ msgstr "क्रेडिट लिंक"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/PlanControls.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
 msgid "Credits"
 msgstr "क्रेडिट"
@@ -10357,6 +10403,10 @@ msgstr "लार्ज"
 msgid "Large (uses {rate}× hours)"
 msgstr "लार्ज ({rate}× घंटे इस्तेमाल करता है)"
 
+#: packages/i18n/src/computer-usage.ts
+msgid "Large computer"
+msgstr "बड़ा कंप्यूटर"
+
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Large paste"
 msgstr "बड़ा पेस्ट"
@@ -11992,10 +12042,6 @@ msgstr "कोई AI सेवा कॉन्फ़िगर नहीं ह�
 msgid "No answer"
 msgstr "कोई जवाब नहीं"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "No API key needed. AI usage included."
-msgstr "API कुंजी की ज़रूरत नहीं। AI उपयोग शामिल है।"
-
 #: apps/web/src/pages/routines/routine-editor/app-trigger-card.tsx
 msgid "No app accounts connected yet."
 msgstr "अभी तक कोई ऐप खाता कनेक्ट नहीं है।"
@@ -12710,8 +12756,8 @@ msgid "One-time purchase. Credits do not expire."
 msgstr "एक-बार की खरीदारी। क्रेडिट समाप्त नहीं होते।"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
-msgid "One-time purchase. Used after your monthly usage and does not expire."
-msgstr "एक बार की खरीद। आपके मासिक उपयोग के बाद इस्तेमाल होती है और इसकी समय-सीमा खत्म नहीं होती।"
+msgid "One-time purchase. Used after your monthly allowance and never expires."
+msgstr "एक बार की खरीदारी। आपके मासिक भत्ते के बाद इस्तेमाल होती है और कभी समाप्त नहीं होती।"
 
 #: apps/web/src/pages/routines/routine-editor/access-note.tsx
 msgid "Only {name} can change this routine."
@@ -13658,6 +13704,7 @@ msgid "Plain HTTP does not pair this computer. Use HTTPS, or a loopback server."
 msgstr "सादा HTTP इस कंप्यूटर को पेयर नहीं करता। HTTPS या लूपबैक सर्वर का उपयोग करें।"
 
 #: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/ModelCredits.tsx
 #: apps/web/src/components/billing/PlanControls.tsx
 msgid "Plan"
 msgstr "प्लान"
@@ -14056,6 +14103,10 @@ msgstr "बारिश की टोपी"
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Rakazo"
 msgstr "Rakazo"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Rakazo Cloud"
+msgstr "Rakazo Cloud"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -17088,6 +17139,10 @@ msgstr "SSO अस्थायी रूप से उपलब्ध नही�
 msgid "Standard"
 msgstr "स्टैंडर्ड"
 
+#: packages/i18n/src/computer-usage.ts
+msgid "Standard computer"
+msgstr "स्टैंडर्ड कंप्यूटर"
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ComputerUsage.tsx
 msgid "Standard hours by computer"
@@ -17348,14 +17403,6 @@ msgstr "{price} / माह पर सदस्यता लें"
 #: apps/mobile/app/paywall.tsx
 msgid "Subscribe on the web"
 msgstr "वेब पर सब्सक्राइब करें"
-
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Subscribe to AI included"
-msgstr "AI शामिल की सदस्यता लें"
-
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Subscribe with your own AI"
-msgstr "अपने AI के साथ सदस्यता लें"
 
 #: apps/mobile/lib/auth/use-subscription-sign-in.ts
 msgid "Subscription connected."
@@ -19069,6 +19116,10 @@ msgstr "अपग्रेड करें"
 msgid "Upgrade now"
 msgstr "अभी अपग्रेड करें"
 
+#: apps/web/src/components/billing/ModelCredits.tsx
+msgid "Upgrade your plan, add extra credits, or connect your own AI for unlimited usage."
+msgstr "असीमित उपयोग के लिए अपना प्लान अपग्रेड करें, अतिरिक्त क्रेडिट जोड़ें या अपना AI कनेक्ट करें।"
+
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Upload"
 msgstr "अपलोड"
@@ -19908,10 +19959,6 @@ msgstr "यह तब तक काम करता है जब तक यह 
 msgid "Works with"
 msgstr "इनके साथ काम करता है"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Works with your ChatGPT or Claude plan."
-msgstr "आपके ChatGPT या Claude प्लान के साथ काम करता है।"
-
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Workspace"
 msgstr "वर्कस्पेस"
@@ -19938,6 +19985,10 @@ msgstr "मैन्युअल रूप से लिखें"
 #: apps/mobile/app/routine.tsx
 msgid "Write what this routine should do."
 msgstr "लिखें कि इस रूटीन को क्या करना चाहिए।"
+
+#: packages/i18n/src/computer-usage.ts
+msgid "XL computer"
+msgstr "XL कंप्यूटर"
 
 #: packages/i18n/src/billing.ts
 msgid "year"
@@ -20186,10 +20237,6 @@ msgstr "आपका OpenRouter"
 #: apps/web/src/components/spaces/SharedSpaceRules.tsx
 msgid "Your other spaces stay private"
 msgstr "आपके दूसरे स्पेस निजी रहते हैं"
-
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Your own AI"
-msgstr "आपका अपना AI"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your plan becomes {annualPrice} / year when your trial ends."

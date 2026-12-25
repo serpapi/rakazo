@@ -93,6 +93,13 @@ msgstr " (belum dibaca)"
 msgid "(No subject)"
 msgstr "(Tanpa subjek)"
 
+#. placeholder {0}: Math.round(credits)
+#. placeholder {1}: new Intl.NumberFormat(locale).format(Math.round(credits))
+#. placeholder {2}: new Intl.NumberFormat(locale).format(Math.round(credits))
+#: packages/i18n/src/billing.ts
+msgid "{0, plural, one {{1} credit} other {{2} credits}}"
+msgstr ""
+
 #. placeholder {0}: item.claims
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 msgid "{0, plural, one {# claimed} other {# claimed}}"
@@ -217,6 +224,11 @@ msgstr "{0} (melebihi {1})"
 msgid "{0} / {1} claimed"
 msgstr "{0} / {1} diklaim"
 
+#. placeholder {0}: candidate.name
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "{0} computer details"
+msgstr "Detail komputer {0}"
+
 #. placeholder {0}: site.cookieCount
 #. placeholder {1}: site.storageCount
 #: apps/web/src/pages/settings/SpaceBrowserSyncSetting.tsx
@@ -229,10 +241,10 @@ msgstr "{0} cookie, {1} item"
 msgid "{0} draft"
 msgstr "{0} draf"
 
-#. placeholder {0}: usd(usage.extraUsd)
+#. placeholder {0}: formatCredits(extraCredits, i18n.locale)
 #: apps/web/src/components/billing/PlanUsage.tsx
-msgid "{0} extra usage left"
-msgstr "Sisa penggunaan tambahan {0}"
+msgid "{0} extra"
+msgstr "{0} tambahan"
 
 #. placeholder {0}: parts.amount
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
@@ -272,7 +284,7 @@ msgstr "{0} sedang berjalan"
 msgid "{0} KB"
 msgstr "{0} KB"
 
-#. placeholder {0}: usd(creditsUsd)
+#. placeholder {0}: formatCredits(usdToCredits(creditsUsd), i18n.locale)
 #: apps/web/src/components/billing/PlanUsage.tsx
 msgid "{0} left"
 msgstr "Tersisa {0}"
@@ -281,12 +293,6 @@ msgstr "Tersisa {0}"
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
 msgid "{0} MB"
 msgstr "{0} MB"
-
-#. placeholder {0}: usd(media.leftCents / 100)
-#. placeholder {1}: usd(media.limitCents / 100)
-#: apps/web/src/components/billing/PlanUsage.tsx
-msgid "{0} of {1} left"
-msgstr "Tersisa {0} dari {1}"
 
 #. placeholder {0}: entry.label
 #. placeholder {0}: titles[role]
@@ -337,6 +343,12 @@ msgstr "{0}, disimpan sebagai {1}"
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "{0}: {1}"
 msgstr "{0}: {1}"
+
+#. placeholder {0}: dayLabel(point.date)
+#. placeholder {1}: figure(point, "totalTokens")
+#: apps/web/src/pages/settings/UsageSettingsPanel.tsx
+msgid "{0}: {1} tokens"
+msgstr "{0}: {1} token"
 
 #. placeholder {0}: dayLabel(point.date)
 #. placeholder {1}: figure(point, "totalTokens")
@@ -660,6 +672,10 @@ msgstr "{label}, kosong"
 msgid "{left} of {limit} left"
 msgstr "Tersisa {left} dari {limit}"
 
+#: apps/web/src/components/billing/PlanUsage.tsx
+msgid "{mediaLeftPercent}% left"
+msgstr "Tersisa {mediaLeftPercent}%"
+
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "{moreSteps, plural, one {and # more} other {and # more}}"
 msgstr "{moreSteps, plural, other {dan # lainnya}}"
@@ -667,6 +683,10 @@ msgstr "{moreSteps, plural, other {dan # lainnya}}"
 #: apps/mobile/components/settings/space-bots-model.tsx
 msgid "{moved, plural, one {# bot now uses the space default.} other {# bots now use the space default.}}"
 msgstr "{moved, plural, other {# bot kini menggunakan default ruang.}}"
+
+#: packages/i18n/src/billing.ts
+msgid "{multiple}× AI usage"
+msgstr "Penggunaan AI {multiple}×"
 
 #: packages/i18n/src/billing.ts
 msgid "{multiple}× usage"
@@ -1217,6 +1237,10 @@ msgstr "1 ruang"
 msgid "1 unread"
 msgstr "1 belum dibaca"
 
+#: apps/web/src/components/billing/PlanControls.tsx
+msgid "2 months free"
+msgstr "Gratis 2 bulan"
+
 #: apps/mobile/components/models/model-sign-in-action.tsx
 msgid "2. Get a sign-in code"
 msgstr "2. Dapatkan kode masuk"
@@ -1632,8 +1656,11 @@ msgstr "Tambah kustom"
 msgid "Add domain"
 msgstr "Tambah domain"
 
-#: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
+msgid "Add extra credits"
+msgstr "Tambah kredit ekstra"
+
+#: apps/mobile/app/(settings)/billing.tsx
 msgid "Add extra usage"
 msgstr "Tambah penggunaan ekstra"
 
@@ -1874,6 +1901,10 @@ msgstr "Berbagi data AI"
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "AI included"
 msgstr "AI termasuk"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "AI included. Bring your ChatGPT, Claude, or API key anytime for unlimited usage."
+msgstr "AI sudah termasuk. Gunakan ChatGPT, Claude, atau kunci API Anda kapan saja untuk penggunaan tanpa batas."
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "AI models"
@@ -2235,7 +2266,6 @@ msgid "Always open {site}"
 msgstr "Selalu buka {site}"
 
 #: apps/mobile/app/(settings)/spending-limit.tsx
-#: apps/web/src/components/billing/PlanControls.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 msgid "Amount"
 msgstr "Jumlah"
@@ -2950,6 +2980,11 @@ msgstr "Token Bearer"
 msgid "Bearer token (optional)"
 msgstr "Token Bearer (opsional)"
 
+#. placeholder {0}: formatBillingAmount(annualCents, "usd", i18n.locale)
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Billed {0} yearly"
+msgstr "Ditagih {0} per tahun"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
@@ -3218,6 +3253,14 @@ msgstr "Label otak"
 #: packages/i18n/src/routine-event-messages.ts
 msgid "branch"
 msgstr "cabang"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Bring your ChatGPT, Claude, or API key"
+msgstr "Gunakan ChatGPT, Claude, atau kunci API Anda"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Bring your ChatGPT, Claude, or API key (unlimited)"
+msgstr "Gunakan ChatGPT, Claude, atau kunci API Anda (tanpa batas)"
 
 #: apps/mobile/app/paywall.tsx
 msgid "Bring your own AI"
@@ -3929,6 +3972,11 @@ msgstr "Pilih"
 msgid "Choose .zip or export file"
 msgstr "Pilih file .zip atau file ekspor"
 
+#. placeholder {0}: candidate.name
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Choose {0}"
+msgstr "Pilih {0}"
+
 #: apps/mobile/app/mail/index.tsx
 #: apps/mobile/components/bots/ask-bot-button.tsx
 msgid "Choose a bot"
@@ -3964,6 +4012,7 @@ msgid "Choose a new password"
 msgstr "Pilih kata sandi baru"
 
 #: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Choose a plan"
 msgstr "Pilih paket"
 
@@ -4044,7 +4093,6 @@ msgstr "Pilih file"
 msgid "Choose folder"
 msgstr "Pilih folder"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/billing/SubscriptionGate.tsx
 msgid "Choose how to use Rakazo"
 msgstr "Pilih cara menggunakan Rakazo"
@@ -4739,10 +4787,6 @@ msgstr "Hubungkan lagi"
 msgid "Connect it to {app}"
 msgstr "Hubungkan ke {app}"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Connect my own"
-msgstr "Hubungkan milik saya"
-
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "Connect OAuth"
 msgstr "Hubungkan OAuth"
@@ -4909,6 +4953,7 @@ msgstr "Batas konteks"
 #: apps/mobile/components/vault/confirm-identity.tsx
 #: apps/web/src/components/account/ConfirmIdentityDialog.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
+#: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/integrations/IntegrationSetup.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
@@ -7296,6 +7341,7 @@ msgstr "Tautan kredit"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/PlanControls.tsx
 #: apps/web/src/components/billing/PlanUsage.tsx
 msgid "Credits"
 msgstr "Kredit"
@@ -10351,6 +10397,10 @@ msgstr "Besar"
 msgid "Large (uses {rate}× hours)"
 msgstr "Besar (menggunakan {rate}× jam)"
 
+#: packages/i18n/src/computer-usage.ts
+msgid "Large computer"
+msgstr "Komputer Besar"
+
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Large paste"
 msgstr "Tempelan besar"
@@ -11986,10 +12036,6 @@ msgstr "Tidak ada layanan AI yang dikonfigurasi."
 msgid "No answer"
 msgstr "Tidak ada jawaban"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "No API key needed. AI usage included."
-msgstr "Tidak perlu kunci API. Penggunaan AI sudah termasuk."
-
 #: apps/web/src/pages/routines/routine-editor/app-trigger-card.tsx
 msgid "No app accounts connected yet."
 msgstr "Belum ada akun aplikasi yang terhubung."
@@ -12704,8 +12750,8 @@ msgid "One-time purchase. Credits do not expire."
 msgstr "Pembelian satu kali. Kredit tidak kedaluwarsa."
 
 #: apps/web/src/components/billing/ModelCredits.tsx
-msgid "One-time purchase. Used after your monthly usage and does not expire."
-msgstr "Pembelian satu kali. Digunakan setelah penggunaan bulanan Anda habis dan tidak kedaluwarsa."
+msgid "One-time purchase. Used after your monthly allowance and never expires."
+msgstr "Pembelian satu kali. Digunakan setelah jatah bulanan Anda habis dan tidak pernah kedaluwarsa."
 
 #: apps/web/src/pages/routines/routine-editor/access-note.tsx
 msgid "Only {name} can change this routine."
@@ -13652,6 +13698,7 @@ msgid "Plain HTTP does not pair this computer. Use HTTPS, or a loopback server."
 msgstr "HTTP biasa tidak dapat memasangkan komputer ini. Gunakan HTTPS atau server loopback."
 
 #: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/ModelCredits.tsx
 #: apps/web/src/components/billing/PlanControls.tsx
 msgid "Plan"
 msgstr "Paket"
@@ -14050,6 +14097,10 @@ msgstr "Topi hujan"
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Rakazo"
 msgstr "Rakazo"
+
+#: apps/web/src/components/billing/CreditChoice.tsx
+msgid "Rakazo Cloud"
+msgstr "Rakazo Cloud"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -17082,6 +17133,10 @@ msgstr "SSO sedang tidak tersedia untuk sementara. Coba lagi."
 msgid "Standard"
 msgstr "Standar"
 
+#: packages/i18n/src/computer-usage.ts
+msgid "Standard computer"
+msgstr "Komputer Standar"
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ComputerUsage.tsx
 msgid "Standard hours by computer"
@@ -17342,14 +17397,6 @@ msgstr "Berlangganan seharga {price} / bulan"
 #: apps/mobile/app/paywall.tsx
 msgid "Subscribe on the web"
 msgstr "Berlangganan di web"
-
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Subscribe to AI included"
-msgstr "Berlangganan AI termasuk"
-
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Subscribe with your own AI"
-msgstr "Berlangganan dengan AI Anda sendiri"
 
 #: apps/mobile/lib/auth/use-subscription-sign-in.ts
 msgid "Subscription connected."
@@ -19063,6 +19110,10 @@ msgstr "Tingkatkan"
 msgid "Upgrade now"
 msgstr "Tingkatkan sekarang"
 
+#: apps/web/src/components/billing/ModelCredits.tsx
+msgid "Upgrade your plan, add extra credits, or connect your own AI for unlimited usage."
+msgstr "Tingkatkan paket Anda, tambah kredit ekstra, atau hubungkan AI Anda sendiri untuk penggunaan tanpa batas."
+
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Upload"
 msgstr "Unggah"
@@ -19902,10 +19953,6 @@ msgstr "Berfungsi selama ponsel ini terhubung ke jaringan Wi-Fi yang sama dengan
 msgid "Works with"
 msgstr "Berfungsi dengan"
 
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Works with your ChatGPT or Claude plan."
-msgstr "Berfungsi dengan paket ChatGPT atau Claude Anda."
-
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Workspace"
 msgstr "Ruang kerja"
@@ -19932,6 +19979,10 @@ msgstr "Tulis manual"
 #: apps/mobile/app/routine.tsx
 msgid "Write what this routine should do."
 msgstr "Tulis apa yang harus dilakukan rutinitas ini."
+
+#: packages/i18n/src/computer-usage.ts
+msgid "XL computer"
+msgstr "Komputer XL"
 
 #: packages/i18n/src/billing.ts
 msgid "year"
@@ -20180,10 +20231,6 @@ msgstr "OpenRouter Anda"
 #: apps/web/src/components/spaces/SharedSpaceRules.tsx
 msgid "Your other spaces stay private"
 msgstr "Ruang Anda lainnya tetap privat"
-
-#: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Your own AI"
-msgstr "AI Anda sendiri"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your plan becomes {annualPrice} / year when your trial ends."
